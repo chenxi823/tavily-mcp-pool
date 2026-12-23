@@ -1,0 +1,21 @@
+services:
+  tavily-proxy:
+    build: .
+    image: tavily-proxy:local
+    restart: unless-stopped
+    init: true
+    environment:
+      AUTH_KEY: ${AUTH_KEY:?AUTH_KEY must be set in .env}
+      MCP_ACCESS_TOKEN: ${MCP_ACCESS_TOKEN:-}
+      PORT: 3000
+      HOST: 0.0.0.0
+      DB_PATH: /app/data/tavily-proxy.db
+      TAVILY_TIMEOUT_MS: ${TAVILY_TIMEOUT_MS:-60000}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - tavily_data:/app/data
+
+volumes:
+  tavily_data:
+    name: tavily-proxy-data

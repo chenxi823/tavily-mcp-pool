@@ -1,0 +1,29 @@
+# 默认仅供本机的 Tailscale Funnel 转发。直接提供 HTTPS 时按部署说明替换监听配置。
+server {
+    listen 127.0.0.1:3100;
+    server_name localhost;
+
+    # 路径可能含令牌。请同时检查上游网关和日志采集器的配置。
+    access_log off;
+    error_log /dev/null crit;
+
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+
+    location = /mcp {
+        proxy_pass http://127.0.0.1:3000/mcp;
+    }
+
+    location ~ "^/mcp/(?<tavily_token>[A-Za-z0-9_-]{32,128})$" {
+        proxy_pass http://127.0.0.1:3000/mcp/$tavily_token;
+    }
+
+    # 健康检查和管理接口只在宿主机的 3000 端口使用。
+    location / {
+        return 404;
+    }
+}

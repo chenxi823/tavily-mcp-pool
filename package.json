@@ -1,0 +1,32 @@
+{
+  "name": "tavily-proxy",
+  "version": "1.0.0",
+  "description": "Self-hosted Tavily MCP proxy with an API key pool",
+  "main": "dist/cli.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "build": "tsc",
+    "bundle": "npm run build && node scripts/bundle.mjs",
+    "test": "tsx --test test/key-pool.test.ts test/auth.test.ts test/auth-integration.test.ts test/tavily-client.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "hono": "^4.12.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "esbuild": "0.28.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
